@@ -1,0 +1,13 @@
+/home/victor/NetBeansProjects/DataCollector/src/main/java/dev/data/collector/Mainframe.java
+/home/victor/NetBeansProjects/DataCollector/src/main/java/dev/data/collector/MetricPayload.java
+/home/victor/NetBeansProjects/DataCollector/src/main/java/dev/data/collector/cpu/CPU.java
+/home/victor/NetBeansProjects/DataCollector/src/main/java/dev/data/collector/cpu/CPUCollector.java
+/home/victor/NetBeansProjects/DataCollector/src/main/java/dev/data/collector/memory/Memory.java
+/home/victor/NetBeansProjects/DataCollector/src/main/java/dev/data/collector/memory/MemoryCollector.java
+/home/victor/NetBeansProjects/DataCollector/src/main/java/dev/data/collector/network/Network.java
+/home/victor/NetBeansProjects/DataCollector/src/main/java/dev/data/collector/network/NetworkCollector.java
+/home/victor/NetBeansProjects/DataCollector/src/main/java/dev/data/collector/network/NetworkInterfaceInfo.java
+/home/victor/NetBeansProjects/DataCollector/src/main/java/dev/data/collector/storage/DiskStoreInfo.java
+/home/victor/NetBeansProjects/DataCollector/src/main/java/dev/data/collector/storage/FileStoreInfo.java
+/home/victor/NetBeansProjects/DataCollector/src/main/java/dev/data/collector/storage/Storage.java
+/home/victor/NetBeansProjects/DataCollector/src/main/java/dev/data/collector/storage/StorageCollector.java
