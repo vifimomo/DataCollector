@@ -6,17 +6,16 @@ package dev.data.collector;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import dev.data.collector.cpu.CPU;
-import dev.data.collector.memory.Memory;
-import dev.data.collector.network.Network;
-import dev.data.collector.storage.Storage;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  *
  * @author victor
- */
+ */ 
 public class Mainframe {
 
+    private static final Logger log = LoggerFactory.getLogger(Mainframe.class);
     /**
      *
      * @param args
@@ -24,8 +23,7 @@ public class Mainframe {
      */ 
     public static void main(String[] args) throws JsonProcessingException{
      
-       
-    }  
+    } 
     public static String getObjMapper(Object obj) throws JsonProcessingException{
         
         return new ObjectMapper().writerWithDefaultPrettyPrinter().writeValueAsString(obj);
