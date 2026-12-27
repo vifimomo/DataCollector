@@ -11,3 +11,4 @@
 /home/victor/NetBeansProjects/DataCollector/src/main/java/dev/data/collector/storage/FileStoreInfo.java
 /home/victor/NetBeansProjects/DataCollector/src/main/java/dev/data/collector/storage/Storage.java
 /home/victor/NetBeansProjects/DataCollector/src/main/java/dev/data/collector/storage/StorageCollector.java
+/home/victor/NetBeansProjects/DataCollector/src/main/java/dev/data/collector/validation/MetricRetrier.java

@@ -4,8 +4,10 @@
  */
 package dev.data.collector.cpu;
 
+import dev.data.collector.validation.MetricRetrier;
 import java.lang.management.ManagementFactory;
 import java.lang.management.OperatingSystemMXBean;
+import java.util.function.Supplier;
 import oshi.SystemInfo;
 import oshi.hardware.CentralProcessor;
 import oshi.hardware.Sensors;
@@ -26,10 +28,13 @@ public class CPUCollector {
     }
     public CPU capture(){
     
+        
         // System load between ticks
         long[] currentTicks = processor.getSystemCpuLoadTicks();
         
-        double systemLoad = processor.getSystemCpuLoadBetweenTicks(previousTicks);
+        Supplier <Double> systemCpuLoadSampler = () -> processor.getSystemCpuLoadBetweenTicks(previousTicks);
+        
+        double systemLoad = MetricRetrier.collectValidated(systemCpuLoadSampler, v -> v > 0.0, "systemLoad");
         
         this.previousTicks = currentTicks;
         
@@ -37,7 +42,10 @@ public class CPUCollector {
         double[] perCore = processor.getProcessorCpuLoadBetweenTicks(processor.getProcessorCpuLoadTicks());
         
         // System load average
-        double loadAvg = ManagementFactory.getOperatingSystemMXBean().getSystemLoadAverage();
+        Supplier <Double> loadAvgSampler = () -> ManagementFactory.getOperatingSystemMXBean().getSystemLoadAverage();
+        double loadAvg = MetricRetrier.collectValidated(loadAvgSampler, v -> v > 0.0, "loadAvg");
+        
+        //double loadAvg = ManagementFactory.getOperatingSystemMXBean().getSystemLoadAverage();
         
         // System CPU time
         long systemCpuTime  = 0L;
@@ -46,18 +54,28 @@ public class CPUCollector {
         
         if(mxbean instanceof com.sun.management.OperatingSystemMXBean){
         
-            systemCpuTime = ((com.sun.management.OperatingSystemMXBean) mxbean).getProcessCpuTime();
+            Supplier <Long> systemCpuTimeSampler = () -> ((com.sun.management.OperatingSystemMXBean) mxbean).getProcessCpuTime();
+            
+          //  systemCpuTime = ((com.sun.management.OperatingSystemMXBean) mxbean).getProcessCpuTime();
+            
+            systemCpuTime = MetricRetrier.collectValidated(systemCpuTimeSampler, v -> v > -1, "systemCpuTime");
         }    
         // Static processor information
         String name = processor.getProcessorIdentifier().getName();
+        
         int physicalCoreCount = processor.getPhysicalProcessorCount();
         int logicalCoreCount = processor.getLogicalProcessorCount();
-        long maxFrequencyHz = processor.getMaxFreq();
+        
+        Supplier <Long> maxFrequencyHzSampler = () -> processor.getMaxFreq();
+        
+        long maxFrequencyHz = MetricRetrier.collectValidated(maxFrequencyHzSampler, v -> v > 0, "maxFrequencyHz");
+        
+        //long maxFrequencyHz = processor.getMaxFreq();
         
         // Sensors Normalize NaN/0 to -1 (not available)
-        double temp = sensors.getCpuTemperature();
+        Supplier <Double> tempSampler = () -> sensors.getCpuTemperature();
         
-        if(Double.isNaN(temp) || temp <= 0) temp = -1.0; 
+        double temp = MetricRetrier.collectValidated(tempSampler, v -> v > 0.0, "temperature");
         
         double volt = sensors.getCpuVoltage();
         

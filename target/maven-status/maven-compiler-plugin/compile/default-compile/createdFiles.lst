@@ -1,4 +1,5 @@
 dev/data/collector/memory/Memory.class
+dev/data/collector/validation/MetricRetrier.class
 dev/data/collector/network/Network.class
 dev/data/collector/MetricPayload.class
 dev/data/collector/network/NetworkCollector.class

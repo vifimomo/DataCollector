@@ -72,7 +72,7 @@ public class NetworkInterfaceInfo {
     public long getMtu()               { return mtu; }
     public long getBytesSent()         { return bytesSent; }
     public long getBytesRecv()         { return bytesRecv; }
-    public long geattPacketsSent()     { return packetsSent; }
+    public long getPacketsSent()     { return packetsSent; }
     public long getPacketsRecv()       { return packetsRecv; }
     public long getErrorsIn()          { return errorsIn; }
     public long getErrorsOut()         { return errorsOut; }
