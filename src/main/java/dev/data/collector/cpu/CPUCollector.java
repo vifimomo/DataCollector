@@ -8,6 +8,8 @@ import dev.data.collector.validation.MetricRetrier;
 import java.lang.management.ManagementFactory;
 import java.lang.management.OperatingSystemMXBean;
 import java.util.function.Supplier;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import oshi.SystemInfo;
 import oshi.hardware.CentralProcessor;
 import oshi.hardware.Sensors;
@@ -17,6 +19,7 @@ public class CPUCollector {
     private final CentralProcessor processor;
     private final Sensors sensors;
     private long[] previousTicks;
+    private long[][] oldTicks;
     
     public CPUCollector(){
     
@@ -25,21 +28,31 @@ public class CPUCollector {
         this.processor = si.getHardware().getProcessor();
         this.sensors = si.getHardware().getSensors();
         this.previousTicks = processor.getSystemCpuLoadTicks();
+        this.oldTicks = processor.getProcessorCpuLoadTicks(); 
     }
     public CPU capture(){
     
-        
         // System load between ticks
-        long[] currentTicks = processor.getSystemCpuLoadTicks();
+        long[] currentSystemTicks = processor.getSystemCpuLoadTicks();
+         //Charge per core
+        long[][] currentCoreTicks = processor.getProcessorCpuLoadTicks();
         
         Supplier <Double> systemCpuLoadSampler = () -> processor.getSystemCpuLoadBetweenTicks(previousTicks);
         
         double systemLoad = MetricRetrier.collectValidated(systemCpuLoadSampler, v -> v > 0.0, "systemLoad");
         
-        this.previousTicks = currentTicks;
+        try {
+            Thread.sleep(2000);
+            
+        } catch (InterruptedException ex) {
+            
+            Logger.getLogger(CPUCollector.class.getName()).log(Level.SEVERE, null, ex);
+        }
+       
         
-        // Charge per core
-        double[] perCore = processor.getProcessorCpuLoadBetweenTicks(processor.getProcessorCpuLoadTicks());
+        // Reference core load
+        double[] perCore = processor.getProcessorCpuLoadBetweenTicks(oldTicks);
+        
         
         // System load average
         Supplier <Double> loadAvgSampler = () -> ManagementFactory.getOperatingSystemMXBean().getSystemLoadAverage();
@@ -80,6 +93,9 @@ public class CPUCollector {
         double volt = sensors.getCpuVoltage();
         
         if(Double.isNaN(volt) || volt <= 0) volt = -1.0;
+        
+        this.previousTicks = currentSystemTicks;
+        this.oldTicks = currentCoreTicks;
         
         return new CPU(systemLoad, perCore, loadAvg, systemCpuTime, name, physicalCoreCount, logicalCoreCount, maxFrequencyHz, temp, volt);
     }

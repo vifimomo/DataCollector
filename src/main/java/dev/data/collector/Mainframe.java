@@ -17,6 +17,7 @@ import dev.data.collector.storage.DiskStoreInfo;
 import dev.data.collector.storage.FileStoreInfo;
 import dev.data.collector.storage.Storage;
 import dev.data.collector.storage.StorageCollector;
+import javax.swing.JFrame;
 import static net.logstash.logback.argument.StructuredArguments.kv;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -126,4 +127,7 @@ public class Mainframe {
         
         return new ObjectMapper().writerWithDefaultPrettyPrinter().writeValueAsString(obj);
     }
+}
+class Window extends JFrame{
+    
 }
